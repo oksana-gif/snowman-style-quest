@@ -16,3 +16,25 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:li
 .welcome-art{background:radial-gradient(ellipse at center,rgba(114,180,212,.55),rgba(25,65,112,.18) 58%,transparent 75%)}
 .worn{max-width:none;object-fit:fill}
 @media(max-width:520px){.header-actions{gap:7px}.menu-button{font-size:13px;padding:8px 10px}.game-buttons button{font-size:18px}.game-number{font-size:14px}}
+
+/* Fitted character dress-up */
+.welcome-art{overflow:hidden;min-height:550px;background:radial-gradient(ellipse at 50% 70%,rgba(90,157,198,.65),transparent 72%)}
+.welcome-art img{height:94%;width:auto;max-width:none;bottom:-4%;object-fit:contain;filter:drop-shadow(0 15px 20px rgba(0,8,36,.5))}
+.welcome-art .welcome-boy{left:34%;transform:translateX(-50%) rotate(-7deg)}
+.welcome-art .welcome-girl{left:69%;transform:translateX(-50%) rotate(7deg)}
+.character-pick{text-align:center;padding:35px;min-height:570px}
+.character-pick h2{font-size:clamp(32px,4vw,48px);margin:18px 0 6px}
+.character-pick p{font-size:19px;color:#d4e8fb;margin:0 0 26px}
+.character-options{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.character-option{display:flex;flex-direction:column;align-items:center;width:min(42%,240px);min-width:170px;padding:13px 13px 20px;border:3px solid #8bc9e3;border-radius:22px;background:linear-gradient(145deg,#34598c,#234273);color:white;box-shadow:0 10px 24px #0a214d;transition:transform .18s,border-color .18s}
+.character-option:hover{transform:translateY(-7px);border-color:#ffe47e}
+.character-option img{height:260px;max-width:100%;object-fit:contain;filter:drop-shadow(0 9px 10px #0c2450)}
+.character-option strong{font-size:25px;margin-top:3px}
+.character-option span{font-size:15px;color:#9cf4df;font-weight:900;margin-top:4px}
+.snowman-wrap{width:min(100%,360px);aspect-ratio:2/3;margin:38px auto 0;background:radial-gradient(ellipse at 50% 63%,rgba(117,178,205,.27),transparent 70%)}
+.outfit{inset:0}
+.character-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 13px #0a2145)}
+.stage-links{display:flex;gap:13px;flex-wrap:wrap;justify-content:flex-end}
+.final-snowman{width:min(100%,255px);margin:38px auto 10px}
+@media(max-width:850px){.welcome-art{height:390px;min-height:390px}.welcome-art img{height:115%}}
+@media(max-width:520px){.welcome-art{height:260px;min-height:260px}.welcome-art img{height:115%}.character-pick{padding:20px}.character-options{gap:11px}.character-option{min-width:135px;width:47%}.character-option img{height:185px}.character-option strong{font-size:21px}.snowman-wrap{width:min(100%,300px)}.stage-links{gap:8px}.stage-links .text-button{font-size:13px}}

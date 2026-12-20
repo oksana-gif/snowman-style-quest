@@ -1,6 +1,6 @@
 const items = [
   {word:'boots',file:'boots.png',audio:'boots.mp3',slot:'feet',top:73,width:57,height:27,group:'feet'},
-  {word:'cap',file:'cap.png',audio:'cap.mp3',slot:'head',top:-9,width:47,group:'head'},
+  {word:'hat',file:'cap.png',audio:'hat.mp3',slot:'head',group:'head'},
   {word:'coat',file:'coat.png',audio:'coat.mp3',slot:'body',top:33,width:84,group:'body'},
   {word:'dress',file:'dress.png',audio:'dress.mp3',slot:'body',top:34,width:82,group:'body'},
   {word:'hoodie',file:'hoodie.png',audio:'hoodie.mp3',slot:'body',top:36,width:76,group:'body'},
@@ -18,12 +18,13 @@ const items = [
 ];
 
 const $ = id => document.getElementById(id);
-const views = ['welcome','quiz','transition','dress','finish'];
+const views = ['welcome','quiz','transition','chooseCharacter','dress','finish'];
 let questions = [];
 let questionIndex = 0;
 let score = 0;
 let answered = false;
 let outfit = {head:null,body:null,lower:null,feet:null};
+let character = 'boy';
 const voiceAudio = new Audio();
 voiceAudio.preload = 'auto';
 
@@ -31,7 +32,8 @@ function show(view){for(const id of views) $(id).classList.toggle('hidden',id!==
 function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function playVoice(item){voiceAudio.pause();voiceAudio.src=`assets/audio/${item.audio}`;voiceAudio.currentTime=0;voiceAudio.play().catch(()=>{});}
 function startQuiz(){questions=shuffle(items);questionIndex=0;score=0;answered=false;$('score').textContent='0';renderQuestion();show('quiz');}
-function startDress(){outfit={head:null,body:null,lower:null,feet:null};$('dressFeedback').textContent='Choose clothes for your snowman!';renderWardrobe();show('dress');}
+function startDress(){outfit={head:null,body:null,lower:null,feet:null};show('chooseCharacter');}
+function chooseCharacter(choice){character=choice;$('dressHeading').textContent=choice==='girl'?'Choose her clothes!':'Choose his clothes!';$('dressFeedback').textContent='Choose clothes for your character!';renderWardrobe();show('dress');}
 function phrase(item){return ['boots','jeans','shoes','trainers','trousers'].includes(item.word)?`These are ${item.word}!`:`This is a ${item.word}!`;}
 
 function renderQuestion(){
@@ -96,21 +98,17 @@ function chooseClothing(item){
 }
 
 function renderOutfit(){
-  for(const stage of [$('outfit'),$('finalOutfit')]){
-    stage.replaceChildren();
-    for(const slot of ['lower','body','head','feet']){
-      const item=outfit[slot];if(!item)continue;
-      const img=document.createElement('img');img.className='worn';img.dataset.slot=slot;img.src=`assets/${item.file}`;img.alt='';img.style.top=`${item.top}%`;img.style.width=`${item.width}%`;if(item.height)img.style.height=`${item.height}%`;stage.append(img);
-    }
-  }
+  CharacterArt.render($('outfit'),character,outfit);
+  CharacterArt.render($('finalOutfit'),character,outfit);
+  $('characterName').textContent=character==='girl'?'GIRL':'BOY';
   for(const button of $('wardrobe').querySelectorAll('.item-card')){
     const selected=Object.values(outfit).some(item=>item?.word===button.dataset.word);
     button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
   }
 }
 
-function resetOutfit(){outfit={head:null,body:null,lower:null,feet:null};$('dressFeedback').textContent='Choose clothes for your snowman!';renderOutfit();}
-function finish(){const chosen=Object.values(outfit).filter(Boolean).map(x=>x.word);if(!chosen.length){$('dressFeedback').textContent='Сначала выбери одежду!';return;}$('finishWords').textContent=`Your snowman is wearing: ${chosen.join(', ')}.`;show('finish');}
+function resetOutfit(){outfit={head:null,body:null,lower:null,feet:null};$('dressFeedback').textContent='Choose clothes for your character!';renderOutfit();}
+function finish(){const chosen=Object.values(outfit).filter(Boolean).map(x=>x.word);if(!chosen.length){$('dressFeedback').textContent='Сначала выбери одежду!';return;}$('finishWords').textContent=`${character==='girl'?'She':'He'} is wearing: ${chosen.join(', ')}.`;show('finish');}
 
 $('quizStartBtn').addEventListener('click',startQuiz);
 $('dressStartBtn').addEventListener('click',startDress);
@@ -118,6 +116,8 @@ $('homeBtn').addEventListener('click',()=>show('welcome'));
 $('nextQuizBtn').addEventListener('click',nextQuiz);
 $('hearBtn').addEventListener('click',()=>playVoice(questions[questionIndex]));
 $('dressBtn').addEventListener('click',startDress);
+for(const button of document.querySelectorAll('[data-character]'))button.addEventListener('click',()=>chooseCharacter(button.dataset.character));
+$('switchCharacterBtn').addEventListener('click',()=>show('chooseCharacter'));
 $('resetBtn').addEventListener('click',resetOutfit);
 $('finishBtn').addEventListener('click',finish);
 $('backDressBtn').addEventListener('click',()=>show('dress'));

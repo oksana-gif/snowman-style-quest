@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snowman Style Quest — игра про одежду</title>
+  <title>Winter Style Quest — игра про одежду</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="game.js?v=20261220-2" defer></script>
+  <script src="character-art.js?v=1" defer></script>
+  <script src="game.js?v=20261221-1" defer></script>
 </head>
 <body>
   <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
   <div class="stars" aria-hidden="true"></div>
   <main class="app">
     <header class="topbar">
-      <div><p class="eyebrow">ENGLISH • CLOTHES • A1</p><h1>Snowman Style Quest</h1></div>
+      <div><p class="eyebrow">ENGLISH • CLOTHES • A1</p><h1>Winter Style Quest</h1></div>
       <div class="header-actions"><button id="homeBtn" class="secondary menu-button hidden" type="button">⌂ Меню</button><div id="scoreBadge" class="score hidden" aria-live="polite"><span class="score-star">★</span> <span id="score">0</span><span class="score-total"> / 16</span></div></div>
     </header>
 
     <section id="welcome" class="welcome card">
       <div class="welcome-copy">
         <span class="tag">2 мини-игры</span>
-        <h2>Учимся словам.<br>Одеваем снеговика.</h2>
-        <p>Выбери игру: учи слова по картинкам или создай новогодний наряд для снеговика.</p>
-        <div class="game-buttons"><button id="quizStartBtn" class="primary large" type="button"><span class="game-number">Игра 1</span> Лексика →</button><button id="dressStartBtn" class="secondary large" type="button"><span class="game-number">Игра 2</span> Подбери одежду снеговику →</button></div>
+        <h2>Учимся словам.<br>Одеваем героев.</h2>
+        <p>Выбери игру: учи слова по картинкам или создай зимний наряд для мальчика или девочки.</p>
+        <div class="game-buttons"><button id="quizStartBtn" class="primary large" type="button"><span class="game-number">Игра 1</span> Лексика →</button><button id="dressStartBtn" class="secondary large" type="button"><span class="game-number">Игра 2</span> Подбери одежду →</button></div>
       </div>
-      <div class="welcome-art"><img src="assets/snowman.png" alt="Весёлый снеговик"></div>
+      <div class="welcome-art" aria-label="Мальчик и девочка"><img class="welcome-boy" src="assets/boy.png" alt="Мальчик"><img class="welcome-girl" src="assets/girl.png" alt="Девочка"></div>
     </section>
 
     <section id="quiz" class="quiz-layout hidden" aria-label="Игра на запоминание слов">
@@ -48,21 +49,31 @@
       <span class="big-star">★</span>
       <span class="tag">Игра 1 пройдена</span>
       <h2>Great job!</h2>
-      <p>Ты познакомился со всеми 16 словами. Теперь можешь выбрать одежду для снеговика!</p>
+      <p>Ты познакомился со всеми 16 словами. Теперь выбери героя и создай для него зимний наряд!</p>
       <button id="dressBtn" class="primary large">Открыть примерочную →</button>
     </section>
 
-    <section id="dress" class="dress-layout hidden" aria-label="Примерочная снеговика">
+    <section id="chooseCharacter" class="character-pick card hidden" aria-label="Выбор персонажа">
+      <span class="tag">Игра 2 • Выбери героя</span>
+      <h2>Кого будем одевать?</h2>
+      <p>Выбери мальчика или девочку. Одежда подойдёт обоим.</p>
+      <div class="character-options">
+        <button class="character-option" type="button" data-character="boy"><img src="assets/boy.png" alt=""><strong>Мальчик</strong><span>Dress him →</span></button>
+        <button class="character-option" type="button" data-character="girl"><img src="assets/girl.png" alt=""><strong>Девочка</strong><span>Dress her →</span></button>
+      </div>
+    </section>
+
+    <section id="dress" class="dress-layout hidden" aria-label="Примерочная">
       <div class="wardrobe card">
         <div class="section-heading"><span class="tag">Игра 2 • Примерочная</span></div>
-        <h2>Choose his clothes!</h2>
+        <h2 id="dressHeading">Choose his clothes!</h2>
         <p class="subline">Нажми на одежду. Нажми ещё раз, чтобы снять её.</p>
         <div id="wardrobe" class="wardrobe-grid"></div>
       </div>
       <div class="snow-stage card">
-        <div class="stage-top"><span class="tag">YOUR SNOWMAN</span><button id="resetBtn" class="text-button" type="button">Снять всё ↺</button></div>
-        <div class="snowman-wrap" id="snowmanWrap"><img class="snowman-base" src="assets/snowman.png" alt="Снеговик, которого можно одевать"><div id="outfit" class="outfit"></div></div>
-        <div id="dressFeedback" class="dress-feedback" role="status" aria-live="polite">Choose clothes for your snowman!</div>
+        <div class="stage-top"><span id="characterName" class="tag">BOY</span><div class="stage-links"><button id="switchCharacterBtn" class="text-button" type="button">Сменить героя</button><button id="resetBtn" class="text-button" type="button">Снять всё ↺</button></div></div>
+        <div class="snowman-wrap" id="snowmanWrap"><div id="outfit" class="outfit"></div></div>
+        <div id="dressFeedback" class="dress-feedback" role="status" aria-live="polite">Choose clothes for your character!</div>
         <button id="finishBtn" class="primary finish" type="button">Готово! ★</button>
       </div>
     </section>
@@ -70,7 +81,7 @@
     <section id="finish" class="transition card hidden">
       <span class="big-star">★</span><span class="tag">Наряд готов</span>
       <h2>Amazing outfit!</h2>
-      <div class="snowman-wrap final-snowman"><img class="snowman-base" src="assets/snowman.png" alt="Снеговик в выбранной одежде"><div id="finalOutfit" class="outfit"></div></div>
+      <div class="snowman-wrap final-snowman"><div id="finalOutfit" class="outfit"></div></div>
       <p id="finishWords"></p>
       <div class="finish-actions"><button id="backDressBtn" class="secondary" type="button">Изменить наряд</button><button id="restartBtn" class="primary" type="button">Выбрать игру ↺</button></div>
     </section>
