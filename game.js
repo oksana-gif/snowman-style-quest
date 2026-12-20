@@ -1,6 +1,6 @@
 const items = [
   {word:'boots',file:'boots.png',audio:'boots.mp3',slot:'feet',top:73,width:57,height:27,group:'feet'},
-  {word:'cap',file:'cap.png',audio:'cap.mp3',slot:'head',top:-3,width:65,group:'head'},
+  {word:'cap',file:'cap.png',audio:'cap.mp3',slot:'head',top:-9,width:47,group:'head'},
   {word:'coat',file:'coat.png',audio:'coat.mp3',slot:'body',top:33,width:84,group:'body'},
   {word:'dress',file:'dress.png',audio:'dress.mp3',slot:'body',top:34,width:82,group:'body'},
   {word:'hoodie',file:'hoodie.png',audio:'hoodie.mp3',slot:'body',top:36,width:76,group:'body'},
