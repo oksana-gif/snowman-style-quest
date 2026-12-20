@@ -1,20 +1,20 @@
 const items = [
-  {word:'boots',file:'boots.png',slot:'feet',top:73,width:38,group:'feet'},
-  {word:'cap',file:'cap.png',slot:'head',top:0,width:47,group:'head'},
-  {word:'coat',file:'coat.png',slot:'body',top:32,width:61,group:'body'},
-  {word:'dress',file:'dress.png',slot:'body',top:35,width:57,group:'body'},
-  {word:'hoodie',file:'hoodie.png',slot:'body',top:36,width:56,group:'body'},
-  {word:'jacket',file:'jacket.png',slot:'body',top:36,width:58,group:'body'},
-  {word:'jeans',file:'jeans.png',slot:'lower',top:54,width:30,group:'lower'},
-  {word:'jumper',file:'jumper.png',slot:'body',top:36,width:56,group:'body'},
-  {word:'shirt',file:'shirt.png',slot:'body',top:36,width:55,group:'body'},
-  {word:'shoes',file:'shoes.png',slot:'feet',top:75,width:48,group:'feet'},
-  {word:'skirt',file:'skirt.png',slot:'lower',top:55,width:50,group:'lower'},
-  {word:'T-shirt',file:'tshirt.png',slot:'body',top:37,width:55,group:'body'},
-  {word:'top',file:'top.png',slot:'body',top:39,width:50,group:'body'},
-  {word:'tracksuit',file:'tracksuit.png',slot:'body',top:35,width:48,group:'body'},
-  {word:'trainers',file:'trainers.png',slot:'feet',top:75,width:48,group:'feet'},
-  {word:'trousers',file:'trousers.png',slot:'lower',top:54,width:30,group:'lower'}
+  {word:'boots',file:'boots.png',audio:'boots.mp3',slot:'feet',top:73,width:57,height:27,group:'feet'},
+  {word:'cap',file:'cap.png',audio:'cap.mp3',slot:'head',top:-3,width:65,group:'head'},
+  {word:'coat',file:'coat.png',audio:'coat.mp3',slot:'body',top:33,width:84,group:'body'},
+  {word:'dress',file:'dress.png',audio:'dress.mp3',slot:'body',top:34,width:82,group:'body'},
+  {word:'hoodie',file:'hoodie.png',audio:'hoodie.mp3',slot:'body',top:36,width:76,group:'body'},
+  {word:'jacket',file:'jacket.png',audio:'jacket.mp3',slot:'body',top:36,width:78,group:'body'},
+  {word:'jeans',file:'jeans.png',audio:'jeans.mp3',slot:'lower',top:52,width:56,height:43,group:'lower'},
+  {word:'jumper',file:'jumper.png',audio:'jumper.mp3',slot:'body',top:36,width:77,group:'body'},
+  {word:'shirt',file:'shirt.png',audio:'shirt.mp3',slot:'body',top:36,width:76,group:'body'},
+  {word:'shoes',file:'shoes.png',audio:'shoes.mp3',slot:'feet',top:75,width:60,height:26,group:'feet'},
+  {word:'skirt',file:'skirt.png',audio:'skirt.mp3',slot:'lower',top:52,width:78,group:'lower'},
+  {word:'T-shirt',file:'tshirt.png',audio:'tshirt.mp3',slot:'body',top:37,width:76,group:'body'},
+  {word:'top',file:'top.png',audio:'top.mp3',slot:'body',top:38,width:74,group:'body'},
+  {word:'tracksuit',file:'tracksuit.png',audio:'tracksuit.mp3',slot:'body',top:29,width:70,height:70,group:'body'},
+  {word:'trainers',file:'trainers.png',audio:'trainers.mp3',slot:'feet',top:75,width:60,height:26,group:'feet'},
+  {word:'trousers',file:'trousers.png',audio:'trousers.mp3',slot:'lower',top:52,width:56,height:43,group:'lower'}
 ];
 
 const $ = id => document.getElementById(id);
@@ -24,11 +24,15 @@ let questionIndex = 0;
 let score = 0;
 let answered = false;
 let outfit = {head:null,body:null,lower:null,feet:null};
+const voiceAudio = new Audio();
+voiceAudio.preload = 'auto';
 
-function show(view){for(const id of views) $(id).classList.toggle('hidden',id!==view);window.scrollTo({top:0,behavior:'smooth'});}
+function show(view){for(const id of views) $(id).classList.toggle('hidden',id!==view);$('homeBtn').classList.toggle('hidden',view==='welcome');$('scoreBadge').classList.toggle('hidden',!['quiz','transition'].includes(view));window.scrollTo({top:0,behavior:'smooth'});}
 function shuffle(values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function speak(word){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;window.speechSynthesis.speak(u);}
-function start(){questions=shuffle(items);questionIndex=0;score=0;answered=false;outfit={head:null,body:null,lower:null,feet:null};$('score').textContent='0';renderQuestion();show('quiz');}
+function playVoice(item){voiceAudio.pause();voiceAudio.src=`assets/audio/${item.audio}`;voiceAudio.currentTime=0;voiceAudio.play().catch(()=>{});}
+function startQuiz(){questions=shuffle(items);questionIndex=0;score=0;answered=false;$('score').textContent='0';renderQuestion();show('quiz');}
+function startDress(){outfit={head:null,body:null,lower:null,feet:null};$('dressFeedback').textContent='Choose clothes for your snowman!';renderWardrobe();show('dress');}
+function phrase(item){return ['boots','jeans','shoes','trainers','trousers'].includes(item.word)?`These are ${item.word}!`:`This is a ${item.word}!`;}
 
 function renderQuestion(){
   answered=false;
@@ -60,12 +64,12 @@ function chooseWord(button,choice,item){
   answered=true;score++;$('score').textContent=String(score);
   button.classList.add('correct');
   $('quizFeedback').className='feedback good';
-  $('quizFeedback').textContent=`Yes! It's ${item.word==='boots'||item.word==='jeans'||item.word==='shoes'||item.word==='trainers'||item.word==='trousers'?'':'a '}${item.word}!`;
+  $('quizFeedback').textContent=`Yes! ${phrase(item)}`;
   $('progressFill').style.width=`${100*(questionIndex+1)/questions.length}%`;
   $('hearBtn').disabled=false;
   $('nextQuizBtn').textContent=questionIndex===questions.length-1?'В примерочную →':'Следующее слово →';
   $('nextQuizBtn').classList.remove('hidden');
-  speak(item.word);
+  playVoice(item);
 }
 
 function nextQuiz(){if(!answered)return;if(questionIndex===questions.length-1){show('transition');return;}questionIndex++;renderQuestion();}
@@ -84,7 +88,7 @@ function renderWardrobe(){
 
 function chooseClothing(item){
   if(outfit[item.slot]?.word===item.word){outfit[item.slot]=null;$('dressFeedback').textContent=`${item.word} off!`;}
-  else{outfit[item.slot]=item;$('dressFeedback').textContent=`Great choice! ${item.word}!`;speak(item.word);
+  else{outfit[item.slot]=item;$('dressFeedback').textContent=`Great choice! ${item.word}!`;playVoice(item);
     if(item.word==='dress'||item.word==='tracksuit')outfit.lower=null;
     if(item.slot==='lower'&&['dress','tracksuit'].includes(outfit.body?.word))outfit.body=null;
   }
@@ -96,7 +100,7 @@ function renderOutfit(){
     stage.replaceChildren();
     for(const slot of ['lower','body','head','feet']){
       const item=outfit[slot];if(!item)continue;
-      const img=document.createElement('img');img.className='worn';img.dataset.slot=slot;img.src=`assets/${item.file}`;img.alt='';img.style.top=`${item.top}%`;img.style.width=`${item.width}%`;stage.append(img);
+      const img=document.createElement('img');img.className='worn';img.dataset.slot=slot;img.src=`assets/${item.file}`;img.alt='';img.style.top=`${item.top}%`;img.style.width=`${item.width}%`;if(item.height)img.style.height=`${item.height}%`;stage.append(img);
     }
   }
   for(const button of $('wardrobe').querySelectorAll('.item-card')){
@@ -108,11 +112,13 @@ function renderOutfit(){
 function resetOutfit(){outfit={head:null,body:null,lower:null,feet:null};$('dressFeedback').textContent='Choose clothes for your snowman!';renderOutfit();}
 function finish(){const chosen=Object.values(outfit).filter(Boolean).map(x=>x.word);if(!chosen.length){$('dressFeedback').textContent='Сначала выбери одежду!';return;}$('finishWords').textContent=`Your snowman is wearing: ${chosen.join(', ')}.`;show('finish');}
 
-$('startBtn').addEventListener('click',start);
+$('quizStartBtn').addEventListener('click',startQuiz);
+$('dressStartBtn').addEventListener('click',startDress);
+$('homeBtn').addEventListener('click',()=>show('welcome'));
 $('nextQuizBtn').addEventListener('click',nextQuiz);
-$('hearBtn').addEventListener('click',()=>speak(questions[questionIndex].word));
-$('dressBtn').addEventListener('click',()=>{renderWardrobe();show('dress');});
+$('hearBtn').addEventListener('click',()=>playVoice(questions[questionIndex]));
+$('dressBtn').addEventListener('click',startDress);
 $('resetBtn').addEventListener('click',resetOutfit);
 $('finishBtn').addEventListener('click',finish);
 $('backDressBtn').addEventListener('click',()=>show('dress'));
-$('restartBtn').addEventListener('click',start);
+$('restartBtn').addEventListener('click',()=>show('welcome'));
