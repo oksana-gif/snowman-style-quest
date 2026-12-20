@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowman Style Quest — игра про одежду</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">ENGLISH • CLOTHES • A1</p><h1>Snowman Style Quest</h1></div>
+      <div class="score" aria-live="polite"><span class="score-star">★</span> <span id="score">0</span><span class="score-total"> / 16</span></div>
+    </header>
+
+    <section id="welcome" class="welcome card">
+      <div class="welcome-copy">
+        <span class="tag">2 мини-игры</span>
+        <h2>Учимся словам.<br>Одеваем снеговика.</h2>
+        <p>Сначала угадай английское слово по картинке. Затем создай наряд для снеговика — одежда сама подойдёт ему по размеру.</p>
+        <div class="step-list"><span>1 <b>Choose the word</b></span><span>2 <b>Dress the snowman</b></span></div>
+        <button id="startBtn" class="primary large">Начать игру <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="welcome-art"><img src="assets/snowman.png" alt="Весёлый снеговик"></div>
+    </section>
+
+    <section id="quiz" class="quiz-layout hidden" aria-label="Игра на запоминание слов">
+      <div class="quiz-main card">
+        <div class="section-heading"><span class="tag">Игра 1 • Учим слова</span><span id="quizProgress">1 / 16</span></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <h2>What is it?</h2>
+        <p class="subline">Посмотри на картинку и выбери слово.</p>
+        <div class="quiz-picture"><img id="quizImage" src="" alt="Предмет одежды"></div>
+        <div id="quizFeedback" class="feedback" role="status" aria-live="polite">Выбери один вариант.</div>
+      </div>
+      <div class="quiz-side card">
+        <p class="tiny-heading">CHOOSE THE WORD</p>
+        <div id="quizChoices" class="choices"></div>
+        <button id="hearBtn" class="secondary hear" type="button" disabled>🔊 Послушать слово</button>
+        <button id="nextQuizBtn" class="primary hidden" type="button">Следующее слово →</button>
+        <p class="tip">Ошибаться можно: игра подскажет, и ты попробуешь снова.</p>
+      </div>
+    </section>
+
+    <section id="transition" class="transition card hidden">
+      <span class="big-star">★</span>
+      <span class="tag">Игра 1 пройдена</span>
+      <h2>Great job!</h2>
+      <p>Ты познакомился со всеми 16 словами. Теперь выбери одежду для снеговика!</p>
+      <button id="dressBtn" class="primary large">Открыть примерочную →</button>
+    </section>
+
+    <section id="dress" class="dress-layout hidden" aria-label="Примерочная снеговика">
+      <div class="wardrobe card">
+        <div class="section-heading"><span class="tag">Игра 2 • Примерочная</span></div>
+        <h2>Choose his clothes!</h2>
+        <p class="subline">Нажми на одежду. Нажми ещё раз, чтобы снять её.</p>
+        <div id="wardrobe" class="wardrobe-grid"></div>
+      </div>
+      <div class="snow-stage card">
+        <div class="stage-top"><span class="tag">YOUR SNOWMAN</span><button id="resetBtn" class="text-button" type="button">Снять всё ↺</button></div>
+        <div class="snowman-wrap" id="snowmanWrap"><img class="snowman-base" src="assets/snowman.png" alt="Снеговик, которого можно одевать"><div id="outfit" class="outfit"></div></div>
+        <div id="dressFeedback" class="dress-feedback" role="status" aria-live="polite">Choose clothes for your snowman!</div>
+        <button id="finishBtn" class="primary finish" type="button">Готово! ★</button>
+      </div>
+    </section>
+
+    <section id="finish" class="transition card hidden">
+      <span class="big-star">★</span><span class="tag">Наряд готов</span>
+      <h2>Amazing outfit!</h2>
+      <div class="snowman-wrap final-snowman"><img class="snowman-base" src="assets/snowman.png" alt="Снеговик в выбранной одежде"><div id="finalOutfit" class="outfit"></div></div>
+      <p id="finishWords"></p>
+      <div class="finish-actions"><button id="backDressBtn" class="secondary" type="button">Изменить наряд</button><button id="restartBtn" class="primary" type="button">Играть снова ↺</button></div>
+    </section>
+  </main>
+</body>
+</html>
